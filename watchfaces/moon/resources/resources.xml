@@ -2,6 +2,6 @@
     <string id="AppName">Moon</string>
     <bitmap id="LauncherIcon" filename="launcher_icon.svg"/>
     <properties>
-        <property id="Theme" type="number">3</property>
+        <property id="Accent" type="number">11111423</property>
     </properties>
 </resources>

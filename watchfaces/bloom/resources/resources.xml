@@ -2,6 +2,6 @@
     <string id="AppName">Bloom</string>
     <bitmap id="LauncherIcon" filename="launcher_icon.svg"/>
     <properties>
-        <property id="Theme" type="number">4</property>
+        <property id="Accent" type="number">16735370</property>
     </properties>
 </resources>

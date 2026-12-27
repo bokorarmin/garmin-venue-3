@@ -13,6 +13,7 @@ class FaceApp extends Application.AppBase {
     }
 
     function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
-        return [new SettingsMenu(), new SettingsDelegate()];
+        var picker = new ColorPicker();
+        return [picker, new ColorPickerDelegate(picker)];
     }
 }
