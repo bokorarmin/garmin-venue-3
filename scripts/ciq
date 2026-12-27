@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Build, simulate and install the Connect IQ projects in this repo.
+#   scripts/ciq build   watchfaces/peaks
+#   scripts/ciq run     watchfaces/peaks
+#   scripts/ciq install watchfaces/peaks
+# DEVICE=venu3s targets the smaller Venu 3S.
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+device=${DEVICE:-venu3}
+key=${CIQ_KEY:-$root/developer_key.der}
+ciq="$HOME/Library/Application Support/Garmin/ConnectIQ"
+
+die() { echo "error: $*" >&2; exit 1; }
+
+[[ $# -eq 2 ]] || die "usage: scripts/ciq build|run|install <project folder>"
+action=$1
+project=$(cd "$2" 2>/dev/null && pwd) || die "no such folder: $2"
+[[ -f $project/monkey.jungle ]] || die "$2 has no monkey.jungle"
+
+# The SDK chosen in SDK Manager, else the newest one downloaded.
+if [[ -f $ciq/current-sdk.cfg ]]; then
+    sdk=$(tr -d '\r\n' < "$ciq/current-sdk.cfg"); sdk=${sdk%/}
+else
+    sdk=$(ls -d "$ciq"/Sdks/connectiq-sdk-* 2>/dev/null | sort -V | tail -1)
+fi
+[[ -x $sdk/bin/monkeyc ]] || die "no Connect IQ SDK: download one in Garmin's SDK Manager"
+[[ -d $ciq/Devices/$device ]] || die "no $device device files: download them in SDK Manager's Devices tab"
+
+name=$(basename "$project")
+prg=$root/bin/$name/$device.prg
+
+build() {
+    if [[ ! -f $key ]]; then
+        echo "Creating signing key $key (back it up; it identifies your apps)"
+        (umask 077; openssl genrsa 4096 2>/dev/null | openssl pkcs8 -topk8 -nocrypt -outform DER -out "$key")
+    fi
+    mkdir -p "$(dirname "$prg")"
+    "$sdk/bin/monkeyc" -f "$project/monkey.jungle" -d "$device" -o "$prg" -y "$key" -w -l 2 "$@"
+}
+
+case $action in
+    build) build ;;
+    run)
+        build
+        "$sdk/bin/connectiq"
+        sleep 5
+        "$sdk/bin/monkeydo" "$prg" "$device"
+        ;;
+    install)
+        mtp=$(brew --prefix libmtp 2>/dev/null) && [[ -d $mtp/include ]] || die "libmtp missing: brew install libmtp"
+        build -r
+        cc -O2 -o "$root/bin/mtp-install" "$root/scripts/mtp-install.c" -I"$mtp/include" -L"$mtp/lib" -lmtp
+        "$root/bin/mtp-install" "$prg" "$name.prg"
+        echo "Unplug the watch, then hold the watch face to pick it."
+        ;;
+    *) die "unknown action: $action" ;;
+esac

@@ -1,0 +1,5 @@
+bin/
+.DS_Store
+# Signing key: private, never commit
+*.der
+*.pem
