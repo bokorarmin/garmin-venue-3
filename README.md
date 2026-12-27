@@ -11,6 +11,16 @@ Watch faces and apps for the Garmin Venu 3 and 3S, written in Monkey C.
 | [watchfaces/moon](watchfaces/moon) | The current moon phase among stars |
 | [watchfaces/bloom](watchfaces/bloom) | Twelve petals with the current hour lit |
 | [watchfaces/dress](watchfaces/dress) | A classic analog dial |
+| [watchfaces/pines](watchfaces/pines) | Pine trees under a small moon |
+| [watchfaces/dunes](watchfaces/dunes) | Desert dunes with a low sun |
+| [watchfaces/quiet](watchfaces/quiet) | Serif time with the date in color |
+| [watchfaces/words](watchfaces/words) | The time spelled out |
+| [watchfaces/fill](watchfaces/fill) | Digits that fill with color through the hour |
+| [watchfaces/sentence](watchfaces/sentence) | The time and day as a sentence |
+| [watchfaces/half](watchfaces/half) | A dial running off the left, digital time on the right |
+| [watchfaces/caption](watchfaces/caption) | A clean dial with small digital time |
+| [watchfaces/hour](watchfaces/hour) | Hands, with only the current hour as a number |
+| [watchfaces/shadow](watchfaces/shadow) | Hands over large, dim digits |
 
 `shared/` holds what every watch face uses: colors, on-watch settings, always-on mode, time and date.
 
@@ -39,7 +49,7 @@ The first build creates `developer_key.der`, which signs your apps. Git ignores 
 
 ## Customize a watch face
 
-- On the watch: open the face's settings from the watch face list to change its color.
+- On the watch: open the face's settings from the watch face list. Swipe to preview each color on the real face, tap to keep it.
 - In code: colors are in `shared/source/Theme.mc`; each drawing is in the face's `source/FaceView.mc`.
 
 ## Chelsea app
