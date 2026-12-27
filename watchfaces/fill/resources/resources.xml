@@ -1,0 +1,7 @@
+<resources>
+    <string id="AppName">Fill</string>
+    <bitmap id="LauncherIcon" filename="launcher_icon.svg"/>
+    <properties>
+        <property id="Accent" type="number">1692659</property>
+    </properties>
+</resources>
